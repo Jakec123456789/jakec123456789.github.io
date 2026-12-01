@@ -22,11 +22,19 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
+      # 首次运行时自动开启 Pages（无需在设置里手动点）
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+
+      # 不要把 .git 一起发布到网站上
+      - name: Strip VCS metadata
+        run: rm -rf .git .preview
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+
       - id: deployment
         uses: actions/deploy-pages@v4
