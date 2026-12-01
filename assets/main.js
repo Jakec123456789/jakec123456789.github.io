@@ -112,12 +112,46 @@
     revealEls.forEach(function (el) { revealObserver.observe(el); });
   }
 
+  /* ---------- click-to-reveal contact (email / phone stored base64) ---------- */
+  document.querySelectorAll("[data-payload]").forEach(function (btn) {
+    btn.addEventListener("click", function (event) {
+      if (event.target && event.target.closest && event.target.closest("a")) return; // let the real link work
+      if (btn.classList.contains("is-revealed")) return;
+      event.preventDefault();
+
+      var value = "";
+      try { value = atob(btn.getAttribute("data-payload") || ""); } catch (e) { return; }
+      var scheme = btn.getAttribute("data-kind") === "tel" ? "tel:" : "mailto:";
+
+      var link = document.createElement("a");
+      link.href = scheme + value;
+      link.textContent = value;
+      link.className = "contact-value";
+
+      var label = btn.querySelector(".reveal-label");
+      if (label && label.replaceWith) label.replaceWith(link);
+      else { btn.textContent = ""; btn.appendChild(link); }
+
+      btn.classList.add("is-revealed");
+      btn.setAttribute("aria-label", value);
+      link.focus();
+    });
+  });
+
   /* ---------- avatar fallback ---------- */
   var avatar = document.getElementById("avatar");
   if (avatar) {
     var fail = function () { avatar.classList.add("is-missing"); };
     avatar.addEventListener("error", fail);
     if (avatar.complete && avatar.naturalWidth === 0) fail();
+  }
+
+  /* ---------- print / save as PDF ---------- */
+  var printBtn = document.getElementById("printResume");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () {
+      window.print();
+    });
   }
 
   /* ---------- footer year ---------- */

@@ -1,6 +1,6 @@
-# 古一杰 · Yijie GU — 学术个人主页
+# 古一杰 · Yijie GU — 个人主页
 
-介绍**研究方向**与**学术背景**的静态个人主页：无框架、无构建步骤、无外部依赖（头像除外）。
+面向**实习求职**与学术展示的静态个人主页：无框架、无构建步骤、无外部依赖（头像除外）。
 
 - 线上地址：<https://yimeng705.github.io/>
 - 源码仓库：<https://github.com/Yimeng705/Yimeng705.github.io>
@@ -10,55 +10,70 @@ homepage/
 ├── index.html            # 页面内容（主要编辑点）
 ├── assets/
 │   ├── style.css         # 设计系统：深浅色主题、响应式、打印样式
-│   └── main.js           # 主题切换、滚动进度、导航高亮、入场动画
+│   └── main.js           # 主题、滚动进度、导航高亮、入场动画、点击显示联系方式、打印
 ├── .github/workflows/pages.yml   # 推送即自动部署到 GitHub Pages
 └── README.md
 ```
 
-## 内容
+## 页面结构
 
-| 项目 | 内容 |
+| 区块 | 内容 |
 | --- | --- |
-| 姓名 | 古一杰 · Yijie GU · GitHub @Yimeng705 |
-| 院校 | 中山大学 · 人工智能 · 2023 级本科（大四在读）· 珠海校区 |
-| 邮箱 | guyj25@mail2.sysu.edu.cn |
-| 研究方向 | 三维视觉与稠密重建（3DGS / SLAM）· 机器学习与序列推荐 · 多智能体协同与追逃博弈 · 人机交互与端侧应用 |
-| 代表项目 | CV_Final、mlfinalwork、Intercepting Rogue Robots、snake（鸿蒙）、bruce-web-test-platform |
+| Hero | 姓名、中山大学人工智能 2023 级本科、**求职意向**（机器人运动控制 / 强化学习算法 / 规控算法实习生）、关键数据（URKL 8/60、4096 并行环境、5 段项目） |
+| 01 研究方向 | VLA 与世界模型（毕设）· 强化学习与足式/人形运动控制 · 三维视觉与稠密重建 · 机器人规划与控制 |
+| 02 教育背景 | 中山大学（2023.09–至今）、核心课程、Neurobot 实验室（导师：魏天琪）、工程闭环能力 |
+| 03 项目经历 | URKL T800 sim2sim · Isaac Sim+PPO 双足行走 · 3DGS 稠密视觉 SLAM · 动态避障轨迹规划 · 占据栅格建图 + 开源仓库条 |
+| 04 技能 | 强化学习 / 机器人开发 / 运动规划与控制 / 仿真平台 / 编程语言 / 深度学习框架 / 工程工具 / 语言 |
+| 05 荣誉与评价 | 4 项获奖 + 3 条自我评价 |
+| 06 联系 | 求职意向、点击显示邮箱与电话、GitHub、打印/存为 PDF |
 
-页面中的研究经历均对应公开仓库与仓库 README 的真实内容，未虚构论文、奖项或导师信息。
+## 联系方式（点击显示）
+
+邮箱与电话**不以明文出现在 HTML 中**，而是以 base64 存在 `data-payload` 属性里，点击后由 JS 解码并生成 `mailto:` / `tel:` 链接：
+
+```html
+<button class="btn btn-primary reveal-contact" type="button"
+        data-kind="email" data-payload="Z3V5ajI1QG1haWwyLnN5c3UuZWR1LmNu">
+  <span class="reveal-label">点击显示邮箱</span>
+</button>
+```
+
+- `data-kind`：`email` → `mailto:`，`tel` → `tel:`
+- 要换号码，先编码再替换 payload：
+  ```bash
+  printf '新邮箱或电话' | base64
+  ```
+- 注意：base64 只是**防爬虫**，不是加密——能显著减少邮件/电话被批量抓取，但知道套路的人仍可解码。若需要真正保密就不要放在公开页面。
+- 关掉点击显示：把 `data-payload` 属性换成直接的 `<a href="mailto:...">` 即可。
 
 ## 本地预览
 
 ```bash
 cd ~/homepage
-python3 -m http.server 8080 --bind 0.0.0.0
+python3 -m http.server 8080 --bind 127.0.0.1
 # 打开 http://127.0.0.1:8080
 ```
 
-也可以直接用浏览器打开 `index.html`。
+也可以直接用浏览器打开 `index.html`。**注意**：本地服务不要指向仓库根目录以外的副本，`~/homepage` 就是唯一源目录。
 
 ## 部署（GitHub Pages）
 
-仓库 `Yimeng705/Yimeng705.github.io` 已配置：
-
-- 推送到 `main` 分支 → GitHub Actions 自动构建并发布
-- 工作流中的 `actions/configure-pages` 带 `enablement: true`，首次运行会自动开启 Pages，无需在设置里手动勾选
-- 发布前会删除 `.git`，避免版本库被一起发布
-
-手动触发：仓库 Actions → **Deploy to GitHub Pages** → Run workflow。
+- 推送到 `main` → GitHub Actions 自动构建发布（约 20 秒）
+- 工作流中的 `actions/configure-pages@v5` 带 `enablement: true`，首次运行自动开启 Pages，无需手动设置
+- 发布前删除 `.git`，避免版本库被一起发布
+- 手动触发：仓库 Actions → **Deploy to GitHub Pages** → Run workflow
 
 ## 常见修改
 
-- **换头像**：替换 `#avatar` 的 `src`（默认取 GitHub 头像，加载失败自动降级为 `古` 首字母）。
-- **改邮箱**：搜索 `guyj25@mail2.sysu.edu.cn`，共 5 处（hero 卡片、联系方式按钮、联系信息、页脚、结构化说明）。
-- **新增研究方向**：复制 `.card-grid` 中的 `<article class="card reveal">`，编号用 `R5`。
-- **新增项目**：复制 `.proj-grid` 中的 `<a class="proj reveal">`，`--dot` 处填 GitHub 语言色。
-- **主题**：默认跟随系统；右上角按钮可手动切换并记忆。配色在 `assets/style.css` 的 `:root` 与 `[data-theme="dark"]`。
+- **换头像**：替换 `#avatar` 的 `src`（默认取 GitHub 头像，失败时降级为首字「古」）。
+- **改项目**：在 `#projects` 的 `.exp-list` 里复制一个 `<article class="exp">`；`exp-role` 是角色标签，`exp-time` 是时间，`exp-metric` 放量化结果。
+- **改技能/获奖**：分别对应 `.skill-grid` 与 `.honor-list`，都是纯 HTML 列表。
+- **主题**：默认跟随系统，右上角可切换并记忆；配色在 `assets/style.css` 的 `:root` 与 `[data-theme="dark"]`。
 
 ## 技术要点
 
 - 语义化 HTML（`main` / `section` / `article` / `aria-labelledby` / skip link），可键盘完整操作。
 - 深浅色主题：首帧前内联脚本应用，避免闪烁；遵循 `prefers-color-scheme`。
 - `IntersectionObserver` 驱动入场动画与导航高亮；`prefers-reduced-motion` 下自动关闭动画。
-- 响应式断点 1024 / 760 px；打印样式可另存为 PDF（隐藏导航与按钮）。
-- 无 JS 时通过 `<noscript>` 回退，内容仍完整可见。
+- 响应式断点 1024 / 760 px；打印样式可直接「打印 / 存为 PDF」，新增区块均设置 `break-inside: avoid`。
+- 无 JS 时通过 `<noscript>` 回退，除联系方式外的内容均完整可见。
