@@ -295,14 +295,25 @@ em { font-style: italic; color: var(--ink); }
 }
 
 .hero h1 {
-  margin: 0 0 14px;
+  margin: 0 0 8px;
   font-family: var(--font-serif);
   font-size: clamp(2.6rem, 5.6vw, 4.05rem);
   font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.015em;
 }
-.hero h1 .serif-accent {
+.cn-name { letter-spacing: 0.04em; }
+
+.hero-name-en {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.9vw, 1.42rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.serif-accent {
   font-style: italic;
   background: linear-gradient(100deg, var(--accent), var(--accent-2));
   -webkit-background-clip: text;
@@ -492,6 +503,16 @@ em { font-style: italic; color: var(--ink); }
   font-size: 22px;
   letter-spacing: 0.01em;
 }
+.hero-card-en {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 .hero-card-sub {
   margin: 4px 0 18px;
   text-align: center;
@@ -523,16 +544,23 @@ em { font-style: italic; color: var(--ink); }
 
 .hero-card .chip-list { justify-content: center; }
 
-.hero-card-link {
+.hero-card-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 6px 16px;
   margin-top: 20px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
+}
+
+.hero-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--ink-2);
   transition: color 0.2s ease;
 }
@@ -719,7 +747,12 @@ em { font-style: italic; color: var(--ink); }
   top: 8px;
   bottom: 12px;
   width: 1px;
-  background: linear-gradient(to bottom, var(--line-strong), var(--line) 82%, transparent);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--accent) 38%, transparent),
+    var(--line-strong) 38%,
+    transparent
+  );
 }
 .timeline li {
   position: relative;
@@ -927,6 +960,8 @@ em { font-style: italic; color: var(--ink); }
   color: var(--muted);
 }
 .footer-inner p { margin: 0; }
+.footer-inner a { color: var(--ink-2); border-bottom: 1px solid var(--line-strong); padding-bottom: 1px; }
+.footer-inner a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .footer-meta { font-family: var(--font-mono); font-size: 11.5px; }
 
 /* ============================ reveal ============================ */
