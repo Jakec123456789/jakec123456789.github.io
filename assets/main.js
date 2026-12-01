@@ -6,6 +6,7 @@
   "use strict";
 
   var root = document.documentElement;
+  var printing = false;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- theme ---------- */
@@ -134,7 +135,7 @@
 
       btn.classList.add("is-revealed");
       btn.setAttribute("aria-label", value);
-      link.focus();
+      if (!printing) link.focus();
     });
   });
 
@@ -146,13 +147,47 @@
     if (avatar.complete && avatar.naturalWidth === 0) fail();
   }
 
-  /* ---------- print / save as PDF ---------- */
-  var printBtn = document.getElementById("printResume");
-  if (printBtn) {
-    printBtn.addEventListener("click", function () {
-      window.print();
+  /* ---------- back to top ---------- */
+  var toTop = document.getElementById("toTop");
+  if (toTop) {
+    var syncToTop = function () {
+      toTop.classList.toggle("is-visible", window.scrollY > 700);
+    };
+    window.addEventListener("scroll", syncToTop, { passive: true });
+    syncToTop();
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
     });
   }
+
+  /* ---------- print / save as PDF: reveal contacts + build resume header ---------- */
+  function buildPrintHead() {
+    var head = document.getElementById("printHead");
+    if (!head) return;
+    var email = "";
+    var phone = "";
+    document.querySelectorAll("[data-payload]").forEach(function (btn) {
+      var value = "";
+      try { value = atob(btn.getAttribute("data-payload") || ""); } catch (e) { return; }
+      if (btn.getAttribute("data-kind") === "tel") phone = phone || value;
+      else email = email || value;
+    });
+    var parts = [];
+    if (email) parts.push(email);
+    if (phone) parts.push(phone);
+    parts.push("https://yimeng705.github.io");
+    head.innerHTML =
+      '<h1>古一杰 <span>Yijie GU</span></h1>' +
+      '<p>中山大学 · 人工智能 · 2023 级本科（大四在读）· 广东珠海</p>' +
+      '<p>求职意向：机器人运动控制 / 强化学习算法 / 规控算法实习生</p>' +
+      '<p class="print-contact">' + parts.join("　|　") + "</p>";
+  }
+
+  buildPrintHead(); // 常驻构建：隐藏元素，屏幕不可见，打印时才显示
+
+  window.addEventListener("beforeprint", function () {
+    buildPrintHead();
+  });
 
   /* ---------- footer year ---------- */
   var yearEl = document.getElementById("year");

@@ -1389,3 +1389,290 @@ button.hero-card-link {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* =========================================================
+   v3 polish — 数据带 / 成长轨迹 / 链路图 / 回顶 / 打印简历
+   ========================================================= */
+
+/* ---- 细节：编号胶囊 ---- */
+.eyebrow .num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 27px;
+  height: 19px;
+  padding: 0 5px;
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  font-size: 10px;
+  line-height: 1;
+}
+
+/* ---- 标题排版 ---- */
+.section-head h2,
+.contact h2 { text-wrap: balance; }
+.exp-title,
+.honor-body h3,
+.eval h3,
+.journey-list h4 { text-wrap: pretty; }
+
+/* ---- 关键数据带 ---- */
+.metrics {
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 40%, transparent), transparent 70%),
+    var(--bg-elev);
+}
+.metrics-inner {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding-inline: 0;
+}
+.metric { position: relative; padding: 30px 24px 28px; }
+.metric + .metric { border-left: 1px solid var(--line); }
+.metric-value {
+  margin: 0 0 8px;
+  transition: color 0.25s ease;
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.metric-value small {
+  margin-left: 2px;
+  font-family: var(--font-sans);
+  font-size: 0.46em;
+  font-weight: 500;
+  color: var(--muted);
+}
+.metric:hover .metric-value { color: var(--accent); }
+.metric-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ---- 成长轨迹 ---- */
+.journey { margin-top: 30px; }
+.journey-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.journey-list::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 0;
+  top: 4px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--accent) 55%, transparent),
+    var(--line-strong) 16%,
+    var(--line-strong) 86%,
+    transparent
+  );
+}
+.journey-list li { position: relative; padding: 24px 20px 0 0; }
+.journey-list li::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.journey-list li:hover::before { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.journey-list li:first-child::before { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.journey-year {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.journey-list h4 { margin: 0 0 5px; font-size: 13.8px; font-weight: 600; line-height: 1.45; }
+.journey-list p { margin: 0; font-size: 12.4px; line-height: 1.65; color: var(--muted); }
+
+/* ---- 仿真 → 实机链路 ---- */
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 18px;
+}
+.pipeline-node {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.pipeline-node small {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pipeline-arrow { color: var(--line-strong); font-size: 13px; }
+
+/* ---- 卡片微光 ---- */
+.card:hover,
+.exp:hover {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent) 4%, transparent),
+    transparent 42%
+  );
+}
+.skill { transition: border-color 0.25s ease, transform 0.25s ease; }
+.skill:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); transform: translateY(-2px); }
+.eval { transition: border-color 0.25s ease, transform 0.25s ease; }
+.eval:hover { border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); transform: translateY(-2px); }
+
+/* ---- 回到顶部 ---- */
+.to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ink-2);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  box-shadow: var(--shadow);
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { color: var(--accent); border-color: var(--accent); }
+.to-top svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- 打印简历头（屏幕不显示） ---- */
+.print-head { display: none; }
+
+/* ---- v3 responsive ---- */
+@media (max-width: 1024px) {
+  .metrics-inner { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .metric:nth-child(3n + 1) { border-left: 0; }
+  .metric:nth-child(n + 4) { border-top: 1px solid var(--line); }
+  .journey-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey-list::before { display: none; }
+  .journey-list li { padding: 14px 18px 14px 18px; border-left: 1px solid var(--line); }
+  .journey-list li::before { top: 17px; left: -6px; }
+}
+
+@media (max-width: 760px) {
+  .metrics-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric { padding: 22px 16px 20px; }
+  .metric:nth-child(2n) { border-left: 1px solid var(--line); }
+  .metric:nth-child(3n + 1) { border-left: 0; }
+  .metric:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .metric::before { left: 16px; }
+  .journey-list { grid-template-columns: 1fr; }
+  .journey-list li { padding: 12px 0 14px 18px; }
+  .to-top { right: 14px; bottom: 14px; width: 38px; height: 38px; }
+}
+
+/* ---- 打印：简历版式 ---- */
+@media print {
+  /* 无论屏幕是深色还是浅色，打印永远是白底黑字 */
+  :root,
+  [data-theme="dark"] {
+    --bg: #ffffff;
+    --bg-elev: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f4f4f2;
+    --ink: #111315;
+    --ink-2: #24282d;
+    --muted: #4d545c;
+    --line: #dcdcd8;
+    --line-strong: #b8b8b2;
+    --accent: #1f3fd0;
+    --accent-2: #0c6f68;
+    --accent-soft: #eef1ff;
+    --on-accent: #ffffff;
+    --shadow: none;
+    --shadow-lift: none;
+  }
+  body { background: #fff !important; color: #111315; }
+
+  .print-head { display: block !important; margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1.5px solid #222; }
+  .print-head h1 { margin: 0 0 4px; font-family: var(--font-serif); font-size: 20pt; }
+  .print-head h1 span { font-size: 11pt; font-weight: 400; letter-spacing: 0.12em; color: #555; margin-left: 6px; }
+  .print-head p { margin: 2px 0; font-size: 9.5pt; line-height: 1.5; color: #222; }
+  .print-head .print-contact { font-family: var(--font-mono); font-size: 9pt; }
+  .hero-card, .hero-actions, .hero-stats, .metrics, .to-top, .theme-toggle,
+  .nav, .github-link, .journey, .pipeline, .reveal-contact { display: none !important; }
+  .hero { padding-block: 0 10px; border-bottom: 0; }
+  .hero-inner { display: block; padding-block: 0; }
+  .hero .eyebrow,
+  .hero h1,
+  .hero-name-en,
+  .hero-role,
+  .hero-target { display: none !important; }
+  .hero-lead::before {
+    content: "个人简介";
+    display: block;
+    margin-bottom: 3px;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #222;
+  }
+  .hero-lead { font-size: 9.5pt; line-height: 1.55; max-width: none; color: #222; }
+  .exp, .card, .panel, .honor, .eval { box-shadow: none; border-color: #ccc; }
+  .exp, .eval, .repo-chip, .honor, .panel, .card { break-inside: avoid; }
+  .section { padding-block: 12px; }
+  .section-head { margin-bottom: 14px; }
+  .section-head h2 { font-size: 14pt; margin-bottom: 6px; }
+  .section-lead, .panel-text, .exp-bullets li, .honor-body p, .eval p { font-size: 9.5pt; line-height: 1.55; }
+  .exp { padding: 12px 14px; margin-bottom: 8px; }
+  .exp-title { font-size: 11.5pt; }
+  .exp-bullets { gap: 3px; margin-bottom: 6px; }
+  .exp-foot { padding-top: 6px; }
+  .chip-list li, .tag { border-color: #ccc; }
+  a { color: #000; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 7.5pt; color: #555; }
+  .repo-chip strong::after,
+  .hero-card-link::after,
+  .inline-link::after { content: "" !important; }
+}

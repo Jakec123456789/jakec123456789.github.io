@@ -29,6 +29,7 @@
 </script>
 </head>
 <body>
+<div class="print-head" id="printHead" aria-hidden="true"></div>
 <a class="skip-link" href="#main">跳到主要内容</a>
 <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
 
@@ -83,6 +84,10 @@
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5"/></svg>
           </a>
           <a class="btn btn-ghost" href="#education">教育背景与实验室</a>
+          <a class="btn btn-ghost" href="resume.html">
+            A4 简历
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6.5 2.8h7.2l4.8 4.8v13.6H6.5z"/><path d="M13.4 2.8v5h5M9.2 12h5.6M9.2 15.4h5.6"/></svg>
+          </a>
         </div>
         <dl class="hero-stats">
           <div>
@@ -130,6 +135,32 @@
           </div>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <!-- ===================== METRICS ===================== -->
+  <section class="metrics" aria-label="关键数据">
+    <div class="wrap metrics-inner">
+      <div class="metric">
+        <p class="metric-value">8<small>/60</small></p>
+        <p class="metric-label">URKL 海选排名<br>全球参赛队伍</p>
+      </div>
+      <div class="metric">
+        <p class="metric-value">4096</p>
+        <p class="metric-label">Isaac Sim<br>并行训练环境</p>
+      </div>
+      <div class="metric">
+        <p class="metric-value">42<small>×</small></p>
+        <p class="metric-label">Tile-based 渲染<br>GPU 加速比</p>
+      </div>
+      <div class="metric">
+        <p class="metric-value">38.4<small>%</small></p>
+        <p class="metric-label">因子图后端<br>ATE 降幅</p>
+      </div>
+      <div class="metric">
+        <p class="metric-value">24<small>%</small></p>
+        <p class="metric-label">避障方案能耗<br>相对参考方案</p>
+      </div>
     </div>
   </section>
 
@@ -247,12 +278,50 @@
           <article class="panel reveal">
             <p class="panel-label">工程闭环 · Engineering</p>
             <h3 class="panel-title">从仿真训练到实机部署</h3>
-            <p class="panel-text">具备完整的工程闭环能力：在 URKL 比赛中独立完成 Isaac Sim → MuJoCo → 实机的 Sim-to-Sim 全链路迁移，熟悉多平台仿真的环境搭建、物理参数标定与策略迁移。</p>
+            <p class="panel-text">具备完整的工程闭环能力：在 URKL 比赛中独立完成 Sim-to-Sim 全链路迁移，熟悉多平台仿真的环境搭建、物理参数标定与策略迁移。</p>
+            <div class="pipeline" role="img" aria-label="迁移链路：Isaac Sim 训练 → MuJoCo 验证 → T800 实机部署">
+              <span class="pipeline-node">Isaac Sim<small>训练</small></span>
+              <span class="pipeline-arrow" aria-hidden="true">→</span>
+              <span class="pipeline-node">MuJoCo<small>验证</small></span>
+              <span class="pipeline-arrow" aria-hidden="true">→</span>
+              <span class="pipeline-node">T800 实机<small>部署</small></span>
+            </div>
             <ul class="chip-list chip-sm">
               <li>Isaac Sim</li><li>MuJoCo</li><li>Gazebo</li><li>实机调试</li>
             </ul>
           </article>
         </div>
+      </div>
+
+      <div class="journey reveal">
+        <p class="panel-label">成长轨迹 · Journey</p>
+        <ol class="journey-list">
+          <li>
+            <span class="journey-year">2023.09</span>
+            <h4>入学中山大学</h4>
+            <p>人工智能专业，珠海校区。</p>
+          </li>
+          <li>
+            <span class="journey-year">2024</span>
+            <h4>CEC 程序设计挑战赛</h4>
+            <p>C++ 组 · 华南赛区本研组三等奖。</p>
+          </li>
+          <li>
+            <span class="journey-year">2024.12</span>
+            <h4>加入 Neurobot 大创课题</h4>
+            <p>Isaac Sim + PPO 双足行走，任强化学习训练负责人。</p>
+          </li>
+          <li>
+            <span class="journey-year">2026.04</span>
+            <h4>URKL T800 · sim2sim 负责人</h4>
+            <p>Isaac Sim → MuJoCo → 实机全链路迁移，海选 8 / 60。</p>
+          </li>
+          <li>
+            <span class="journey-year">2026.05–06</span>
+            <h4>课程项目三连 + 毕设启动</h4>
+            <p>3DGS-SLAM、动态避障规划、占据栅格建图；毕设转向 VLA 与世界模型。</p>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
@@ -557,10 +626,10 @@
 
           </div>
           <p class="contact-note">邮箱与电话默认隐藏，点击后显示并可直接拨号 / 发信（页面源码中不以明文存储）。</p>
-          <button class="inline-action" type="button" id="printResume">
+          <a class="inline-action" href="resume.html">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.4V3.6h10v4.8"/><rect x="3.6" y="8.4" width="16.8" height="7.2" rx="1.8"/><path d="M7 15.6h10v4.8H7z"/></svg>
-            打印本页 / 存为 PDF
-          </button>
+            查看 A4 简历（可直接打印 / 存为 PDF）
+          </a>
         </div>
         <ul class="contact-facts">
           <li><span class="cf-k">姓名</span><span class="cf-v">古一杰 · Yijie GU</span></li>
@@ -574,6 +643,10 @@
     </div>
   </section>
 </main>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M5.5 12.5 12 6l6.5 6.5"/></svg>
+</button>
 
 <footer class="site-footer">
   <div class="wrap footer-inner">

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>古一杰 · 简历（A4 打印版）</title>
+<meta name="description" content="古一杰 Yijie GU 的 A4 简历：中山大学人工智能 2023 级本科，机器人运动控制 / 强化学习算法 / 规控算法实习。">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f4bd8'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'%3EYG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/resume.css">
+</head>
+<body>
+<div class="sheet">
+  <header class="r-head">
+    <div class="r-head-main">
+      <h1>古一杰 <span>Yijie GU</span></h1>
+      <p class="r-role">求职意向：机器人运动控制 / 强化学习算法 / 规控算法实习生</p>
+    </div>
+    <ul class="r-contact">
+      <li><span class="r-k">院校</span>中山大学 · 人工智能 · 2023 级本科（大四在读）</li>
+      <li><span class="r-k">地点</span>广东珠海</li>
+      <li><span class="r-k">邮箱</span><span data-payload="Z3V5ajI1QG1haWwyLnN5c3UuZWR1LmNu"></span></li>
+      <li><span class="r-k">电话</span><span data-payload="MTk4Nzc5NzIxOTk="></span></li>
+      <li><span class="r-k">主页</span>yimeng705.github.io</li>
+    </ul>
+  </header>
+
+  <section class="r-sec">
+    <h2>教育背景</h2>
+    <div class="r-row">
+      <div class="r-left"><strong>中山大学</strong><span>人工智能 / 本科</span></div>
+      <div class="r-right">2023.09 – 至今</div>
+    </div>
+    <ul class="r-dots">
+      <li><b>核心课程</b>：强化学习、深度学习、计算机视觉、机器人学、人工智能原理</li>
+      <li><b>实验室</b>：Neurobot 实验室（导师：魏天琪）· 方向为计算神经学、类脑计算、机器人学习</li>
+      <li><b>语言</b>：英语 CET-6，能流畅阅读英文论文与技术文档</li>
+    </ul>
+  </section>
+
+  <section class="r-sec">
+    <h2>项目经历</h2>
+
+    <div class="r-item">
+      <div class="r-row">
+        <div class="r-left"><strong>众擎 T800 人形机器人自由格斗联赛 URKL</strong><span>sim2sim 负责人</span></div>
+        <div class="r-right">2026.04 – 至今</div>
+      </div>
+      <ul class="r-dots">
+        <li>负责 T800 从训练端 Isaac Sim 到验证端 MuJoCo 及实机端的 Sim-to-Sim / Sim-to-Real 迁移，解决关节阻尼、接触模型、时间步长匹配等跨引擎动力学差异。</li>
+        <li>开发多个动作 Runner 组件，设计基于 <code>wbt_obs_registry</code> 注册表的观测向量动态组装架构（关节位置/速度、机体角速度、重力投影、速度指令），提升可扩展性与调试效率。</li>
+        <li>设计启动平滑过渡机制与多动作协调控制状态转移系统，避免动作切换时关节力矩突变导致跌倒。</li>
+        <li><b>成果</b>：全球 60 支队伍海选第 8 名，得分 59 / 65。</li>
+      </ul>
+    </div>
+
+    <div class="r-item">
+      <div class="r-row">
+        <div class="r-left"><strong>基于 Isaac Sim 与 PPO 的双足机器人行走控制研究</strong><span>强化学习训练负责人</span></div>
+        <div class="r-right">2024.12 – 2025.12</div>
+      </div>
+      <ul class="r-dots">
+        <li>大创 / 实验室课题：搭建 PPO 训练框架，在 Isaac Sim（4096 并行环境）中完成双足步态策略从零到稳定行走的端到端训练。</li>
+        <li>设计 20+ 维观测空间（IMU、关节角度/角速度、足底接触力、历史动作）与连续动作空间，构建多目标加权奖励（对称性、能耗、速度跟踪、存活），通过系统性超参搜索实现稳定收敛。</li>
+        <li>诊断并解决仿真爆炸、reward hacking、策略早停等问题，采用课程学习逐步提升难度。</li>
+      </ul>
+    </div>
+
+    <div class="r-item">
+      <div class="r-row">
+        <div class="r-left"><strong>基于 3D 高斯泼溅的稠密视觉 SLAM 系统</strong><span>独立完成 · 计算机视觉课程大作业</span></div>
+        <div class="r-right">2026.05 – 至今</div>
+      </div>
+      <ul class="r-dots">
+        <li>复现 MASt3R-SLAM、MASt3R-Fusion、OpenMonoGS-SLAM，搭建端到端 SLAM 与三维稠密重建系统（NumPy CPU 版 + PyTorch CUDA 版）。</li>
+        <li>提出 SA-AGD 语义感知自适应高斯密度控制，将语义边界信号引入 3DGS 密度决策，growth ratio 由 1.04× 提升至 1.25×。</li>
+        <li>实现 Tile-based 可微渲染（GPU 加速 42×）与 Sim(3)-SE(3) 因子图后端（ATE 降 38.4%），支持 TUM / EuRoC / Replica 并完成消融实验。</li>
+      </ul>
+    </div>
+
+    <div class="r-item">
+      <div class="r-row">
+        <div class="r-left"><strong>机器人动态避障轨迹规划系统</strong><span>独立完成 · 机器人创新实践课程</span></div>
+        <div class="r-right">2026.05 – 至今</div>
+      </div>
+      <ul class="r-dots">
+        <li>感知–决策–执行三层解耦：全局层 A* + 地图膨胀 + 梯度下降平滑 + 重采样；跟踪层 Pure Pursuit + 自适应前视 + 曲率自适应速度规划 + PI 闭环。</li>
+        <li>避障层为 Kalman 五状态有限状态机（NORMAL / FAR / CLOSE / REVERSE / STUCK），三路接近度传感器各建滤波器（[d, ḋ]），并设计「绕后通过」策略；速率限制（线 2.7 / 角 5.0）。</li>
+        <li><b>成果</b>：能耗为参考方案 24%，三场景满分通过、零碰撞。</li>
+      </ul>
+    </div>
+
+    <div class="r-item">
+      <div class="r-row">
+        <div class="r-left"><strong>二维占据栅格地图构建仿真系统</strong><span>独立完成 · 机器人课程大作业</span></div>
+        <div class="r-right">2026.05 – 至今</div>
+      </div>
+      <ul class="r-dots">
+        <li>基于贝叶斯 log-odds 递归更新与逆传感器模型实现占据栅格建图；实现 2D 激光雷达射线投射与噪声模型、Bresenham 追踪、坐标变换与差速运动学。</li>
+        <li>系统分析角度分辨率、量程、栅格分辨率、传感器噪声对建图质量的影响规律。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="r-sec">
+    <h2>研究方向</h2>
+    <div class="r-row">
+      <div class="r-left"><strong>VLA（Vision-Language-Action）与世界模型</strong><span>毕业设计方向</span></div>
+      <div class="r-right">2026.06 – 至今</div>
+    </div>
+    <ul class="r-dots">
+      <li>复现 SimpleVLA-RL（基于 GRPO 优化 VLA 策略）与 starVLA，探索强化学习在 VLA 策略微调中的应用。</li>
+      <li>研究世界模型如何通过环境动态预测提升策略泛化能力与样本效率；目标是把 VLA 与强化学习结合用于人形机器人操作任务。</li>
+    </ul>
+  </section>
+
+  <section class="r-sec">
+    <h2>专业技能</h2>
+    <dl class="r-skills">
+      <dt>强化学习</dt>
+      <dd>PPO / GRPO 算法原理与实现、奖励函数设计与调优、Isaac Sim / Gym 大规模并行训练</dd>
+      <dt>机器人开发</dt>
+      <dd>人形机器人运动控制、状态转移系统设计、观测/动作空间工程、ROS / ROS2 基础</dd>
+      <dt>规划与控制</dt>
+      <dd>A* 路径规划、Pure Pursuit 跟踪、PID / PI 控制、动态避障状态机、Kalman 滤波</dd>
+      <dt>仿真平台</dt>
+      <dd>NVIDIA Isaac Sim、MuJoCo、Gazebo（多平台环境搭建与跨平台迁移）</dd>
+      <dt>编程语言</dt>
+      <dd>Python（熟练）、C / C++（熟悉）、CUDA C（了解）、MATLAB、TypeScript</dd>
+      <dt>框架与工具</dt>
+      <dd>PyTorch、Transformers、trl、peft（LoRA）、Docker、Git、CMake、ONNX 导出</dd>
+      <dt>语言</dt>
+      <dd>英语 CET-6，可流畅阅读英文论文与技术文档</dd>
+    </dl>
+  </section>
+
+  <section class="r-sec">
+    <h2>获奖经历</h2>
+    <ul class="r-honors">
+      <li><span>2026</span>全球人形机器人自由格斗联赛 URKL 海选赛第 8 名（全球 60 队，59 / 65 分）</li>
+      <li><span>2025</span>大学生创新训练计划项目 · 校级项目</li>
+      <li><span>2024</span>第六届全国高校计算机能力挑战赛 程序设计挑战赛（C++ 组）华南赛区本研组三等奖</li>
+      <li><span>2023–24</span>中山大学优秀学生奖学金三等奖</li>
+    </ul>
+  </section>
+
+  <section class="r-sec">
+    <h2>自我评价</h2>
+    <ul class="r-dots r-dots-tight">
+      <li><b>仿真到实机的完整闭环</b>：在 URKL 比赛中独立完成 Isaac Sim → MuJoCo → 实机的 Sim-to-Sim 全链路迁移，具备跨平台仿真搭建、物理参数标定与策略迁移的实战经验。</li>
+      <li><b>系统性的强化学习调优能力</b>：观测/动作空间设计 → 奖励函数工程 → 超参搜索 → failure mode 诊断 → 课程学习，工程能力扎实，擅长模块化系统设计与代码维护。</li>
+      <li><b>算法与工程兼顾</b>：既能复现顶会方法并给出改进（SA-AGD），也能把规划、控制与建图模块做成可运行的完整系统。</li>
+    </ul>
+  </section>
+
+  <section class="r-sec">
+    <h2>开源仓库</h2>
+    <ul class="r-dots r-dots-tight">
+      <li>github.com/Yimeng705 · CV_Final（3DGS-SLAM）· mlfinalwork（ReChorus / ADRec 推荐）· snake（HarmonyOS ArkTS）· bruce-web-test-platform（HCI 原型）</li>
+    </ul>
+  </section>
+
+  <p class="r-foot">本页可直接打印或存为 PDF（A4）· 在线主页：yimeng705.github.io</p>
+</div>
+
+<div class="r-bar" id="bar">
+  <button class="r-btn" type="button" id="printBtn">打印 / 存为 PDF</button>
+  <a class="r-btn r-btn-ghost" href="./">返回主页</a>
+</div>
+
+<script>
+  (function () {
+    "use strict";
+    // 联系方式以 base64 存储，源码中不出现明文
+    document.querySelectorAll("[data-payload]").forEach(function (el) {
+      var value = "";
+      try { value = atob(el.getAttribute("data-payload") || ""); } catch (e) { return; }
+      el.textContent = value;
+      if (el.previousElementSibling && el.previousElementSibling.textContent.indexOf("邮箱") === 0) {
+        el.insertAdjacentHTML("beforebegin", "");
+      }
+    });
+    var btn = document.getElementById("printBtn");
+    if (btn) btn.addEventListener("click", function () { window.print(); });
+  })();
+</script>
+</body>
+</html>
